@@ -38,3 +38,4 @@ Report each attempt with its hypothesis, change, and result.
 
 - The failing test passes, and the full suite passes when step 6 requires it. Report the change and the passing runs.
 - Three attempts fail. Stop and report the attempts and the most likely remaining cause.
+- Diagnosis shows the expected value in the test contradicts the spec or the requirement. Stop before any attempt. Report the contradiction, state what you did not change, the value you would need, and ask the user which value is correct. Do not change the test.

@@ -141,3 +141,5 @@ Each test is run in a fresh session and recorded in `docs/skill-tests/custom-ski
 - 2026-12-08: spec-writer output starts with "Status: Draft". Only the project owner changes it to Approved.
 - 2026-12-08: section 8 decisions recorded as decided.
 - 2026-12-08: planner stop condition added: stop if a requirement lacks an observable outcome (route, expected response, or stored-state change), and list what is missing. Source: acceptance test 4 result.
+- 2026-12-08: debug-loop may stop before three attempts when diagnosis shows the expected value contradicts the spec. It must report the contradiction, state what it did not change, and ask the user which value is correct. Source: acceptance test 6.
+- 2026-12-08: acceptance test 6 covers the early-stop case (contradictory expected value). The three-attempt stop is not yet tested; it needs a separate test 7 with a fixable failure that resists three attempts before succeeding or failing.

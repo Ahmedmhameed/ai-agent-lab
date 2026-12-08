@@ -37,4 +37,4 @@ Write `docs/plans/<feature>-plan.md` with the following.
 
 - The spec is not approved.
 - A requirement has no clear test path.
-- A requirement lacks an observable outcome: no route, no expected response, and no stored-state change. Stop and list each missing item.
+- A requirement lacks any of: a route, an expected response (status code and body), or a stored-state change, or an explicit statement that none occurs. Stop and list each missing item. A bare word such as 'success' without a status code counts as a missing expected response.

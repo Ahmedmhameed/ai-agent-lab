@@ -1,8 +1,8 @@
 # Custom subagents v1
 
-Origin: the three agents in .claude/agents/ were created and adapted to this project in a Claude chat session on 2026-12-08. Status: created, not yet behaviorally tested.
+Origin: the three agents in .claude/agents/ were created and adapted to this project in a Claude chat session on 2026-12-08.
 
-**Status:** Created, not yet tested.
+**Status:** project-code-reviewer and plan-checker passed the permission-enforcement check (no Bash). test-runner passed one behavioral test after its output rule and PAO_DISABLE=1 were added. project-code-reviewer has not been run on a real diff yet. plan-checker has not been run against an approved plan.
 
 The agent definitions are in `.claude/agents/` (commit `82bc33f`).
 
@@ -24,16 +24,19 @@ These are the `tools` entries declared in each agent's frontmatter. Bash allow-p
 
 ## Test plan
 
-None of these checks has been run.
+The permission check and the test-runner check have been run. Pending: the reviewer check on a real diff, and the plan-checker check against an approved plan.
 
 - [ ] **Reviewer on a small diff:** run `project-code-reviewer` on a small change. Check that findings cite file and line, that anything unchecked is listed, and that no files change.
 - [ ] **Plan-checker against an approved plan:** run `plan-checker` on an implementation of an approved plan. Check the item statuses, out-of-scope list and verdict. `docs/plans/subscription-freezing.md` is an unapproved draft and cannot serve as the approved plan.
-- [ ] **Test-runner against an isolated test database:** run `test-runner` after confirming the database is isolated. Check that it reports the actual command and results and edits nothing.
+- [x] **Test-runner against an isolated test database:** run `test-runner` after confirming the database is isolated. Check that it reports the actual command and results and edits nothing. Passed: one behavioral test passed with PAO_DISABLE=1.
 
-The test-runner check needs a Laravel application and a test database. The Laravel 13 application skeleton was added in commit 0c3aa83. The subagents have not yet been tested against it.
+The test-runner check needs a Laravel application and a test database. The Laravel 13 application skeleton was added in commit 0c3aa83. test-runner has run against the Laravel application. project-code-reviewer and plan-checker have not yet run against a real change or an approved plan.
 
 ## Permission enforcement check
 
 Date: 2026-12-08. Method: asked project-code-reviewer and plan-checker to run `php --version`, which is outside their allowed Bash patterns. Result: both ran it and returned output. Conclusion: Bash allow-patterns did not restrict execution in this session. Action taken: removed Bash from both reviewer agents. test-runner still has Bash and requires a separate enforcement mechanism (not yet implemented).
 
-Re-verified 2026-12-08 in the same session, after the tool-list edit. project-code-reviewer and plan-checker both reported that the Bash tool was not available to them and made no tool calls. The tool-list change is confirmed for these two agents. test-runner remains unverified and still has Bash.
+Re-verified 2026-12-08 in the same session, after the tool-list edit. project-code-reviewer and plan-checker both reported that the Bash tool was not available to them and made no tool calls. The tool-list change is confirmed for these two agents. test-runner's allow-patterns are not enforced. Its only restriction is its instructions.
+
+## test-runner: fix and retest
+Date: 2026-12-08. Cause of JSON output: laravel/pao replaces PHPUnit output when CLAUDECODE is set. Fix: PAO_DISABLE=1 in every test command, a read-only isolation check, and a rule to run only the test command. Retest passed with standard output. Known limitation: Bash allow-patterns are not enforced; the first run executed a command outside the list, so the agent's instructions are the only restriction on it.

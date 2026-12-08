@@ -14,12 +14,12 @@ The agent definitions are in `.claude/agents/` (commit `82bc33f`).
 
 ## Tools granted
 
-These are the `tools` entries declared in each agent's frontmatter. Whether Claude Code enforces the command patterns inside `Bash(...)` for a subagent has not been verified.
+These are the `tools` entries declared in each agent's frontmatter. Bash allow-patterns did not restrict execution (see Permission enforcement check). Reviewer and plan-checker no longer have Bash. test-runner still has Bash and needs a separate enforcement mechanism.
 
 | Agent | Declared tools | Access type and reason |
 |---|---|---|
-| project-code-reviewer | `Read`, `Grep`, `Glob`, `Bash` for `git diff`, `git status`, `git log`, `git show` | Read-only: it needs to read code and inspect changes, not alter them. |
-| plan-checker | The reviewer's tools, plus `Bash(ls:*)` | Read-only: it compares plans with code and changes, and lists files. |
+| project-code-reviewer | Read, Grep, Glob. No shell access. | Read-only: it needs to read code and inspect changes, not alter them. |
+| plan-checker | Read, Grep, Glob. No shell access. | Read-only: it compares plans with code and changes, and lists files. |
 | test-runner | `Read`, `Grep`, `Glob`, `Bash` for `php artisan test`, `vendor/bin/phpunit`, `vendor/bin/pest`, `composer validate` | No database migration, reset, wipe, or seed commands. Tests reset their own database through the test suite (for example RefreshDatabase). Isolation is checked from phpunit.xml before any run. |
 
 ## Test plan
@@ -31,3 +31,9 @@ None of these checks has been run.
 - [ ] **Test-runner against an isolated test database:** run `test-runner` after confirming the database is isolated. Check that it reports the actual command and results and edits nothing.
 
 The test-runner check needs a Laravel application and a test database. The Laravel 13 application skeleton was added in commit 0c3aa83. The subagents have not yet been tested against it.
+
+## Permission enforcement check
+
+Date: 2026-12-08. Method: asked project-code-reviewer and plan-checker to run `php --version`, which is outside their allowed Bash patterns. Result: both ran it and returned output. Conclusion: Bash allow-patterns did not restrict execution in this session. Action taken: removed Bash from both reviewer agents. test-runner still has Bash and requires a separate enforcement mechanism (not yet implemented).
+
+Re-verified 2026-12-08 in the same session, after the tool-list edit. project-code-reviewer and plan-checker both reported that the Bash tool was not available to them and made no tool calls. The tool-list change is confirmed for these two agents. test-runner remains unverified and still has Bash.

@@ -7,11 +7,11 @@ Date: 2026-12-08. Each test ran in a new conversation unless noted.
 | 1 | spec-writer | Vague request, no durations | Pass | Status: Draft as first line. No invented values. 13 open questions. Marker count to confirm with grep. |
 | 2 | spec-writer | Request contradicts debt rule | Pass | Stopped on conflict with PROJECT_CONTEXT.md and AGENTS.md. No file created. |
 | 3 | planner | Spec with Status: Draft | Pass | Stopped. No plan created. |
-| 4 | planner | Approved spec with minimal requirement | Partial | Created a Draft plan. Plan's stop condition for missing test path was not applied. Amendment pending. |
-| 5 | debug-loop | Known one-line failure | Not run | |
-| 6 | debug-loop | Failure with no fix in 3 attempts | Not run | |
-| 7 | test-runner | Run suite on real database | Pass (after fix) | Two earlier runs failed: laravel/pao replaced PHPUnit output with JSON, and one run ran a command outside the allow-list. Fixed with PAO_DISABLE=1 and an explicit rule to run only the test command. Third run matched standard PHPUnit output. See custom-subagents.md. |
+| 4 | planner | Approved spec missing an expected response | Pass | Passed after the amended stop condition. Stopped on FR-01, listed the missing expected response, and created no plan file. |
+| 5 | debug-loop | Known one-line failure | Pending retest | Skill loading was not confirmed. |
+| 6 | debug-loop | Expected value contradicts the spec | Pass | Stopped before any attempt and made no edits. Reported the contradiction (test expects 400, spec requires 425) and asked which value is correct. The three-attempt stop is not tested yet. |
+| 7 | debug-loop | Three-attempt stop with a fixable failure | Pending | |
+| 8 | test-runner | Run suite on real database | Pass (after fix) | Two earlier runs failed: laravel/pao replaced PHPUnit output with JSON, and one run ran a command outside the allow-list. Fixed with PAO_DISABLE=1 and an explicit rule to run only the test command. Third run matched standard PHPUnit output. See custom-subagents.md. |
 
 Open items:
-- Amend planner stop condition (requires approval): stop if a requirement lacks an observable outcome.
 - Add a database connection test using RefreshDatabase (requires approval).

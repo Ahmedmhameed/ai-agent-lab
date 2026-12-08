@@ -2,7 +2,7 @@
 
 Origin: the three agents in .claude/agents/ were created and adapted to this project in a Claude chat session on 2026-12-08.
 
-**Status:** project-code-reviewer and plan-checker passed the permission-enforcement check (no Bash). test-runner passed one behavioral test after its output rule and PAO_DISABLE=1 were added. plan-checker has not been run against an approved plan.
+**Status:** project-code-reviewer and plan-checker passed the permission-enforcement check (no Bash). test-runner passed one behavioral test after its output rule and PAO_DISABLE=1 were added. plan-checker has been run against the approved [members plan](../plans/members-plan.md) and returned ALIGNED WITH GAPS.
 
 The agent definitions are in `.claude/agents/` (commit `82bc33f`).
 
@@ -24,13 +24,13 @@ These are the `tools` entries declared in each agent's frontmatter. Bash allow-p
 
 ## Test plan
 
-The permission check and the test-runner check have been run. Pending: the plan-checker check against an approved plan.
+The permission check, the test-runner check, and the plan-checker check have been run. plan-checker ran against the approved members plan and returned ALIGNED WITH GAPS.
 
 - [x] **Reviewer on a small diff:** run `project-code-reviewer` on a small change. Check that findings cite file and line, that anything unchecked is listed, and that no files change. Run on commit a75a20a.
-- [ ] **Plan-checker against an approved plan:** run `plan-checker` on an implementation of an approved plan. Check the item statuses, out-of-scope list and verdict. `docs/plans/subscription-freezing.md` is an unapproved draft and cannot serve as the approved plan.
+- [x] **Plan-checker against an approved plan:** run `plan-checker` on an implementation of an approved plan. Check the item statuses, out-of-scope list and verdict. `docs/plans/subscription-freezing.md` is an unapproved draft and cannot serve as the approved plan. Run against the approved members plan (`docs/plans/members-plan.md`): result ALIGNED WITH GAPS.
 - [x] **Test-runner against an isolated test database:** run `test-runner` after confirming the database is isolated. Check that it reports the actual command and results and edits nothing. Passed: one behavioral test passed with PAO_DISABLE=1.
 
-The test-runner check needs a Laravel application and a test database. The Laravel 13 application skeleton was added in commit 0c3aa83. test-runner has run against the Laravel application. plan-checker has not yet run against an approved plan.
+The test-runner check needs a Laravel application and a test database. The Laravel 13 application skeleton was added in commit 0c3aa83. test-runner has run against the Laravel application. plan-checker has been run against the approved members plan and returned ALIGNED WITH GAPS.
 
 ## Real-diff review: findings
 

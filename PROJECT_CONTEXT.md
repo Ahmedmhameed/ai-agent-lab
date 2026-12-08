@@ -3,7 +3,7 @@
 - **Project type** — REST API
 - **Technology stack** — PHP 8.4, Laravel 13, PostgreSQL
 - **Core features** — Members, subscription plans, subscriptions, payments, freezing, and automatic renewal
-- **Development tool** — Claude Code is the sole target. Project skills are in `.claude/skills/`: `scope-control`, `project-code-review` (formerly `code-review`), and `code-testing`.
+- **Development tool** — Claude Code is the primary tool. OpenCode is kept as a fallback when Claude Code usage limits are reached. AGENTS.md is the shared rules file, and CLAUDE.md directs Claude Code to it. Project skills are in `.claude/skills/`: `scope-control`, `project-code-review`, `code-testing`, `deploying-to-cloud`, `infer-conventions`, `laravel-best-practices`, `tailwindcss-development`, and `testing-best-practices`.
 - **Current phase** — Custom Subagents: created, pending behavioral testing.
 - **Business rule** — Subscriptions must not renew while previous debts remain unpaid.
 - **Completed** — Scope-control v1.0 is accepted for project use. See the [release and behavioral test report](docs/skill-tests/scope-control.md).
@@ -13,4 +13,3 @@
 - **Completed** — The skills were migrated and smoke-tested in Claude Code on 2026-12-08. See the [validation report](docs/skill-tests/claude-code-validation.md).
 - **Completed** — Custom Subagents v1 created: project-code-reviewer, plan-checker, test-runner in .claude/agents/. Not yet behaviorally tested.
 - **Learning milestone** — The Custom Skills learning phase is complete.
-- **Next learning phase** — Custom Subagents.

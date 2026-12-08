@@ -30,4 +30,4 @@ None of these checks has been run.
 - [ ] **Plan-checker against an approved plan:** run `plan-checker` on an implementation of an approved plan. Check the item statuses, out-of-scope list and verdict. `docs/plans/subscription-freezing.md` is an unapproved draft and cannot serve as the approved plan.
 - [ ] **Test-runner against an isolated test database:** run `test-runner` after confirming the database is isolated. Check that it reports the actual command and results and edits nothing.
 
-The test-runner check needs a Laravel application and a test database. The application has not been initialized yet.
+The test-runner check needs a Laravel application and a test database. The Laravel 13 application skeleton was added in commit 0c3aa83. The subagents have not yet been tested against it.

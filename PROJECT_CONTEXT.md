@@ -14,6 +14,8 @@
 - **Completed** — Custom Subagents v1 created: project-code-reviewer, plan-checker, test-runner in .claude/agents/. Permission check passed for project-code-reviewer and plan-checker. test-runner passed one behavioral test. plan-checker has been run against the approved members plan and returned ALIGNED WITH GAPS.
 - **Members feature** — Implemented on 2026-12-08 from the approved [spec](docs/plans/members-spec.md) and [plan](docs/plans/members-plan.md): create, list, show, update, and deactivate under `auth:sanctum`. The `personal_access_tokens` and `members` migrations have not been run on the development database.
 - **Open for members** — How staff obtain tokens and whether tokens expire are undecided. The subscriptions spec must block new subscriptions for inactive members.
+- **Plans feature** — Implemented on 2026-12-08 from the approved [spec](docs/plans/plans-spec.md) and [plan](docs/plans/plans-plan.md): create, list, show, update, deactivate, and reactivate under `auth:sanctum`. The `plans` migration has not been run on the development database.
+- **For the subscriptions spec** — Apply plans spec BR-06 (billing day), BR-08, BR-09 (record price and interval on each subscription), and BR-11 (deactivated plans keep renewing, subject to the debt rule).
 - **Learning milestone** — The Custom Skills learning phase is complete.
 - **Decision** — Laravel Boost is installed with Agent Skills and MCP. AI Guidelines are not written to AGENTS.md or CLAUDE.md, which keep the project rules as the only source. Duplicate skills in .claude/skills and .agents/skills are kept intentionally and must be updated together.
 

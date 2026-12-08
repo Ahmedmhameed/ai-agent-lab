@@ -13,8 +13,10 @@ class RejectUndecodableJson
     /**
      * Accept no body, form data, or a JSON object. Laravel would read most other bodies as empty input,
      * and an update would succeed without changing anything.
+     *
+     * The fields are those that an invalid UTF-8 error may name. Any other is reported as the body.
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string ...$fields): Response
     {
         // PHP consumes a multipart body before it can be read, so Laravel would read this as empty JSON.
         // This is checked before the empty body, because that is how such a request arrives.
@@ -48,7 +50,7 @@ class RejectUndecodableJson
         throw ValidationException::withMessages(
             json_last_error() === JSON_ERROR_NONE
                 ? ['body' => 'The request body must be a JSON object.']
-                : $this->errors($content),
+                : $this->errors($content, $fields),
         );
     }
 
@@ -71,18 +73,20 @@ class RejectUndecodableJson
     /**
      * Name the fields that hold invalid UTF-8, when that is what can be told apart.
      *
+     * @param  array<int, string>  $fields
      * @return array<string, string>
      */
-    private function errors(string $content): array
+    private function errors(string $content, array $fields): array
     {
         $substituted = (array) json_decode($content, true, flags: JSON_INVALID_UTF8_SUBSTITUTE);
         $ignored = (array) json_decode($content, true, flags: JSON_INVALID_UTF8_IGNORE);
         $errors = [];
 
         // The two results differ only where there were invalid bytes.
-        foreach (['name', 'email', 'phone', 'status'] as $field) {
+        foreach ($fields as $field) {
             if (array_key_exists($field, $substituted) && $substituted[$field] !== ($ignored[$field] ?? null)) {
-                $errors[$field] = $field === 'status'
+                // These fields must not be sent at all, whatever they hold.
+                $errors[$field] = in_array($field, ['status', 'currency'], true)
                     ? __('validation.missing', ['attribute' => $field])
                     : "The {$field} field must be valid UTF-8.";
             }

@@ -3,8 +3,8 @@
 - **Project type** — REST API
 - **Technology stack** — PHP 8.4, Laravel 13, PostgreSQL
 - **Core features** — Members, subscription plans, subscriptions, payments, freezing, and automatic renewal
-- **Development tool** — Claude Code is the primary tool. OpenCode is kept as a fallback when Claude Code usage limits are reached. AGENTS.md is the shared rules file, and CLAUDE.md directs Claude Code to it. Project skills are in `.claude/skills/`: `scope-control`, `project-code-review`, `code-testing`, `deploying-to-cloud`, `infer-conventions`, `laravel-best-practices`, `tailwindcss-development`, and `testing-best-practices`.
-- **Current phase** — Custom Subagents: project-code-reviewer and plan-checker have no Bash. test-runner runs tests with PAO_DISABLE=1. project-code-reviewer was run on commit a75a20a and returned APPROVE WITH NOTES. See custom-subagents.md. plan-checker has been run against the approved [members plan](docs/plans/members-plan.md) on 2026-12-08 and returned ALIGNED WITH GAPS.
+- **Development tool** — Claude Code is the primary tool. OpenCode is kept as a fallback when Claude Code usage limits are reached. AGENTS.md is the shared rules file, and CLAUDE.md directs Claude Code to it. Project skills are in `.claude/skills/`: `scope-control`, `project-code-review`, `code-testing`, `planner`, `spec-writer`, `debug-loop`, `deploying-to-cloud`, `infer-conventions`, `laravel-best-practices`, `tailwindcss-development`, and `testing-best-practices`.
+- **Current phase** — Custom Subagents: project-code-reviewer and plan-checker have no Bash. test-runner runs tests with PAO_DISABLE=1. project-code-reviewer was run on commit a75a20a and returned APPROVE WITH NOTES. See docs/skill-tests/custom-subagents.md. plan-checker has been run against the approved [members plan](docs/plans/members-plan.md) on 2026-12-08 and returned ALIGNED WITH GAPS.
 - **Business rule** — Subscriptions must not renew while previous debts remain unpaid.
 - **Completed** — Scope-control v1.0 is accepted for project use. See the [release and behavioral test report](docs/skill-tests/scope-control.md).
 - **Completed** — Code-review v1.0 is accepted for project use and [documented](docs/skill-tests/code-review.md). Final behavioral verification passed 15/15 cases and 35/35 combined scored trials.
@@ -19,7 +19,7 @@
 - **Subscriptions feature** — Implemented on 2026-12-08 from the approved [spec](docs/plans/subscriptions-spec.md) and [plan](docs/plans/subscriptions-plan.md): create, list, show, freeze, resume, cancel, record payment, and list a member's debts under `auth:sanctum`, plus the `subscriptions:bill` command, scheduled daily at 00:05 `Asia/Gaza`. The `subscriptions`, `debts`, `payments`, and `payment_allocations` migrations have not been run on the development database.
 - **Open for subscriptions** — The billing job runs only if the server calls the Laravel scheduler, which is not set up.
 - **Learning milestone** — The Custom Skills learning phase is complete.
-- **Decision** — Laravel Boost is installed with Agent Skills and MCP. AI Guidelines are not written to AGENTS.md or CLAUDE.md, which keep the project rules as the only source. Duplicate skills in .claude/skills and .agents/skills are kept intentionally and must be updated together.
+- **Decision** — Laravel Boost is installed with Agent Skills and MCP. AI Guidelines are not written to AGENTS.md or CLAUDE.md, which keep the project rules as the only source. Duplicate skills in .claude/skills/ and .agents/skills/ are kept intentionally. Both folders are required and must stay identical, so they must be updated together.
 
 ## Test database setup
 

@@ -37,4 +37,4 @@ Write `docs/plans/<feature>-plan.md` with the following.
 
 - The spec is not approved.
 - A requirement has no clear test path.
-- A requirement lacks any of: a route, an expected response (status code and body), or a stored-state change, or an explicit statement that none occurs. Stop and list each missing item. A bare word such as 'success' without a status code counts as a missing expected response.
+- A requirement lacks a stored-state change, or lacks an expected response, unless it is a scheduled job. For a scheduled job, a schedule (for example, daily at 00:05 Asia/Gaza) takes the place of the route, and the statement 'returns no response' takes the place of the expected response, and the stored-state change must still be stated. Every requirement for an API route must name its route. A bare word such as 'success' without a status code counts as a missing expected response. Stop and list each missing item.

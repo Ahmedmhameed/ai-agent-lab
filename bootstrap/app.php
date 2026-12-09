@@ -18,9 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') ? null : route('login'),
         );
 
-        // Trimming would silently drop control characters that member and plan requests must reject.
+        // Trimming would silently drop control characters that member, plan, and subscription requests must reject.
         $middleware->trimStrings(except: [
-            fn (Request $request) => $request->is('api/members', 'api/members/*', 'api/plans', 'api/plans/*'),
+            fn (Request $request) => $request->is('api/members', 'api/members/*', 'api/plans', 'api/plans/*', 'api/subscriptions', 'api/subscriptions/*'),
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
